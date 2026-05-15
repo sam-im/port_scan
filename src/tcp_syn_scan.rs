@@ -36,6 +36,7 @@ impl Scanner for TcpSyn {
         let mut tcp_packet = MutableTcpPacket::new(&mut buffer)
             .ok_or(io_error("failed to create MutableTcpPacket"))?;
 
+        // TODO: either set a random source port or accept it as arg
         tcp_packet.set_source(12345);
         tcp_packet.set_destination(port);
         tcp_packet.set_sequence(0);
